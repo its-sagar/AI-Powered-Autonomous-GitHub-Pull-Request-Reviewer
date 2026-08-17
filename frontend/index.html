@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PR Reviewer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="bot" class="logo-icon"></i>
+                <span>Antigravity Reviewer</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i> Overview
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="git-pull-request"></i> Pull Requests
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="shield-alert"></i> Security Findings
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="settings"></i> Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search reviews or PRs...">
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">Admin</div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <h1 class="page-title">Live Review Pipeline</h1>
+                
+                <!-- Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <span class="metric-label">Active Reviews</span>
+                            <i data-lucide="activity" class="metric-icon text-blue"></i>
+                        </div>
+                        <div class="metric-value">3</div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <span class="metric-label">Critical Findings</span>
+                            <i data-lucide="alert-triangle" class="metric-icon text-red"></i>
+                        </div>
+                        <div class="metric-value">12</div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <span class="metric-label">Pending Approvals</span>
+                            <i data-lucide="check-circle" class="metric-icon text-yellow"></i>
+                        </div>
+                        <div class="metric-value">5</div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <span class="metric-label">Auto-Fixes Applied</span>
+                            <i data-lucide="zap" class="metric-icon text-green"></i>
+                        </div>
+                        <div class="metric-value">42</div>
+                    </div>
+                </div>
+
+                <!-- Pipeline View -->
+                <div class="pipeline-section glass-panel">
+                    <div class="section-header">
+                        <h2>Pipeline Progress (Demo ID)</h2>
+                        <div class="status-badge pulse">Running</div>
+                    </div>
+                    
+                    <div class="pipeline-steps" id="pipelineSteps">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <span>Live Events Log</span>
+                        </div>
+                        <div class="terminal-body" id="terminalLog">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Approval Actions -->
+                <div class="approval-section glass-panel" id="approvalSection" style="display: none;">
+                    <h2>Human Approval Required</h2>
+                    <p id="approvalMessage">The AI has generated a fix. Please review before applying.</p>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-danger" onclick="submitApproval('rejected')">
+                            <i data-lucide="x"></i> Reject
+                        </button>
+                        <button class="btn btn-success" onclick="submitApproval('approved')">
+                            <i data-lucide="check"></i> Approve
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
